@@ -54,6 +54,11 @@ st.markdown("""
 """, unsafe_allow_html=True)
 
 api_key = os.environ.get("GEMINI_API_KEY", "").strip()
+if not api_key:
+    try:
+        api_key = str(st.secrets.get("GEMINI_API_KEY", "")).strip()
+    except Exception:
+        api_key = ""
 api_ready = bool(api_key and not api_key.startswith("put_"))
 
 if not api_ready:
